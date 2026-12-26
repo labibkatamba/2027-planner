@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101512">
+  <meta name="description" content="A calm, personal space to plan your goals, habits and weeks for 2027.">
+  <title>2027 — Your Year, On Purpose</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="2027 planner home"><span class="brand-mark">27</span><span>THE YEARBOOK<small>YOUR PERSONAL PLANNER</small></span></a>
+      <div class="side-label">YOUR SPACE</div>
+      <nav class="nav">
+        <a class="nav-link active" href="#overview" data-view="overview"><span>◫</span> Overview</a>
+        <a class="nav-link" href="#goals" data-view="goals"><span>◎</span> My goals</a>
+        <a class="nav-link" href="#habits" data-view="habits"><span>✳</span> Habits</a>
+        <a class="nav-link" href="#week" data-view="week"><span>▦</span> Weekly plan</a>
+        <a class="nav-link" href="#daily" data-view="daily"><span>☼</span> Daily check-in</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="year-card"><span class="year-kicker">A NEW CHAPTER</span><strong>2027</strong><p>Small steps. Clear direction. A year that feels like yours.</p></div>
+        <button class="side-action" id="backupBtn" type="button">↥ <span>Back up my planner</span></button>
+        <button class="side-action" id="restoreBtn" type="button">↧ <span>Restore a backup</span></button>
+        <input type="file" id="restoreInput" accept="application/json,.json" hidden>
+      </div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb">YOUR PLANNER <span>/</span> <b id="currentSection">OVERVIEW</b></div>
+        <div class="top-actions">
+          <span class="save-state"><i></i> Saved on this device</span>
+          <button class="icon-button" id="menuBtn" aria-label="Open planner menu" type="button">•••</button>
+          <div class="menu-popover" id="menuPopover" hidden>
+            <button type="button" id="editPlanBtn">Edit my plan</button>
+            <button type="button" id="backupMenuBtn">Back up now</button>
+            <button type="button" id="restoreMenuBtn">Restore backup</button>
+            <button type="button" id="resetBtn" class="danger">Reset planner</button>
+          </div>
+        </div>
+      </header>
+      <section class="view active-view" id="overview">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> YOUR 2027 STARTS HERE</div>
+            <h1>Make this year<br><em>mean something.</em></h1>
+            <p class="hero-sub">A little intention goes a long way. Keep your goals close, build the habits that support them, and make each week count.</p>
+            <button class="primary-button" id="startTodayBtn" type="button">Start today's check-in <span>↗</span></button>
+          </div>
+          <div class="hero-art" aria-label="Decorative illustration of a sunrise over hills">
+            <div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div>
+            <div class="art-note">ONE DAY<br>AT A TIME <span>✳</span></div>
+            <div class="art-year">2027</div>
+          </div>
+        </div>
+        <div class="welcome-row">
+          <div><div class="eyebrow muted">A QUICK LOOK</div><h2 id="greeting">Your year at a glance</h2></div>
+          <button class="text-button" id="editOverviewBtn" type="button">Edit your plan ↗</button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>GOALS IN MOTION</span><span class="stat-icon">◎</span></div><strong id="goalCount">0</strong><p>Big things you're working towards</p></article>
+          <article class="stat-card"><div class="stat-top"><span>DAILY HABITS</span><span class="stat-icon">✳</span></div><strong id="habitCount">0</strong><p>Small actions, repeated often</p></article>
+          <article class="stat-card"><div class="stat-top"><span>THIS WEEK</span><span class="stat-icon">▦</span></div><strong id="weekCount">0/7</strong><p>Days with a plan in place</p></article>
+          <article class="stat-card accent-stat"><div class="stat-top"><span>DAILY CHECK-IN</span><span class="stat-icon">☼</span></div><strong id="todayCount">0/3</strong><p>Track what matters today</p></article>
+        </div>
+        <div class="overview-columns">
+          <article class="panel focus-panel">
+            <div class="panel-heading"><div><div class="eyebrow muted">YOUR FIRST MOVES</div><h3>Start with these</h3></div><span class="panel-symbol">↗</span></div>
+            <ol class="priority-list" id="priorityList"><li class="empty-state">Add your first priorities in Edit my plan.</li></ol>
+          </article>
+          <article class="panel quote-panel">
+            <div class="quote-mark">“</div><blockquote>You don't need to see the whole staircase. Just take the first step.</blockquote><span class="quote-credit">— A REMINDER FOR THE YEAR AHEAD</span>
+            <div class="quote-decoration">✳</div>
+          </article>
+        </div>
+      </section>
+      <section class="view" id="goals">
+        <div class="page-heading"><div class="eyebrow muted">THINK BIG. MOVE STEADILY.</div><h1>My <em>goals.</em></h1><p>Turn what matters to you into clear milestones you can actually work through.</p></div>
+        <div class="section-toolbar"><span id="goalSubtitle">Your 2027 roadmap</span><button class="outline-button" id="addGoalBtn" type="button">＋ Add a goal</button></div>
+        <div class="goal-list" id="goalList"></div>
+      </section>
+      <section class="view" id="habits">
+        <div class="page-heading"><div class="eyebrow muted">CONSISTENCY OVER INTENSITY</div><h1>Little things, <em>daily.</em></h1><p>Your habits are the quiet systems that make your bigger goals possible.</p></div>
+        <div class="habit-layout">
+          <article class="panel habit-main"><div class="panel-heading"><div><div class="eyebrow muted">YOUR DAILY PRACTICE</div><h3>Habits to build</h3></div><button class="outline-button small" id="addHabitBtn" type="button">＋ Add</button></div><div id="habitList" class="habit-list"></div></article>
+          <article class="panel habit-tip"><span class="tip-icon">✳</span><div class="eyebrow muted">A NOTE TO SELF</div><h3>Make it easy to begin.</h3><p>Start smaller than you think you need to. A habit you can repeat on a difficult day is more powerful than a perfect routine you rarely follow.</p></article>
+        </div>
+      </section>
+      <section class="view" id="week">
+        <div class="page-heading"><div class="eyebrow muted">GIVE YOUR DAYS A DIRECTION</div><h1>Your week, <em>your way.</em></h1><p>A flexible outline, not a strict timetable. Make room for the important things.</p></div>
+        <div class="week-toolbar"><span>MONDAY — SUNDAY</span><button class="outline-button small" id="editWeekBtn" type="button">Edit week</button></div>
+        <div class="week-grid" id="weekGrid"></div>
+        <div class="week-note"><span>✳</span><p><b>Leave room for life.</b> Your weekly plan is a guide. Adjust it when you need to.</p></div>
+      </section>
+      <section class="view" id="daily">
+        <div class="page-heading"><div class="eyebrow muted">A MOMENT FOR YOURSELF</div><h1>Today's <em>check-in.</em></h1><p>Keep track of the small things that help you feel good and stay on course.</p></div>
+        <div class="daily-date" id="todayDate"></div>
+        <div class="daily-grid" id="dailyGrid"></div>
+        <div class="daily-footer"><span id="dailyProgressText">0 of 3 completed</span><div class="progress-track"><div id="dailyProgress" class="progress-fill"></div></div><button class="text-button" id="resetDailyBtn" type="button">Reset today's check-in</button></div>
+      </section>
+      <footer class="footer"><span>THE YEARBOOK · 2027</span><span>YOUR PLAN STAYS ON THIS DEVICE</span></footer>
+    </main>
+  </div>
+  <dialog id="planDialog" class="modal">
+    <form method="dialog" id="planForm">
+      <div class="modal-head"><div><div class="eyebrow muted">MAKE IT YOURS</div><h2>Edit your plan</h2></div><button class="close-button" value="cancel" aria-label="Close">×</button></div>
+      <p class="modal-intro">Add your goals, habits and weekly focus. Your changes save automatically on this device.</p>
+      <label class="field-label">Your first name<input id="nameInput" maxlength="30" placeholder="Your name"></label>
+      <label class="field-label">Your habits <small>One habit per line</small><textarea id="habitsInput" rows="4" placeholder="Read for 20 minutes&#10;Move every day&#10;Save a little"></textarea></label>
+      <label class="field-label">Your top 3 priorities <small>One priority per line</small><textarea id="topInput" rows="3" placeholder="Finish my first project&#10;Build a steady routine&#10;Save consistently"></textarea></label>
+      <label class="field-label">Your goals <small>One goal per line</small><textarea id="goalsInput" rows="4" placeholder="Build my savings&#10;Improve my fitness&#10;Do well in school"></textarea></label>
+      <label class="field-label">Your week <small>One short focus per day, Monday to Sunday</small><textarea id="weekInput" rows="4" placeholder="Plan & prepare&#10;Deep work&#10;Learn something&#10;Make progress&#10;Review & finish&#10;Friends & family&#10;Rest & reset"></textarea></label>
+      <div class="modal-actions"><button class="outline-button" value="cancel">Cancel</button><button class="primary-button" id="savePlanBtn" value="save">Save my plan <span>↗</span></button></div>
+    </form>
+  </dialog>
+  <dialog id="goalDialog" class="modal compact-modal">
+    <form method="dialog" id="goalForm"><div class="modal-head"><div><div class="eyebrow muted">YOUR NEXT MILESTONE</div><h2 id="goalDialogTitle">Add a goal</h2></div><button class="close-button" value="cancel">×</button></div>
+      <label class="field-label">Goal name<input id="goalNameInput" maxlength="60" placeholder="e.g. Build my savings"></label>
+      <label class="field-label">Four steps <small>One step per line</small><textarea id="goalStepsInput" rows="4" placeholder="Set a clear target&#10;Make a monthly plan&#10;Stay consistent&#10;Review my progress"></textarea></label>
+      <div class="modal-actions"><button class="outline-button" value="cancel">Cancel</button><button class="primary-button" id="saveGoalBtn" value="save">Save goal <span>↗</span></button></div>
+    </form>
+  </dialog>
+  <dialog id="habitDialog" class="modal compact-modal">
+    <form method="dialog" id="habitForm"><div class="modal-head"><div><div class="eyebrow muted">SMALL, REPEATABLE ACTIONS</div><h2>Add a habit</h2></div><button class="close-button" value="cancel">×</button></div><label class="field-label">Habit name<input id="habitNameInput" maxlength="45" placeholder="e.g. Read 10 pages"></label><div class="modal-actions"><button class="outline-button" value="cancel">Cancel</button><button class="primary-button" id="saveHabitBtn" value="save">Add habit <span>↗</span></button></div></form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
